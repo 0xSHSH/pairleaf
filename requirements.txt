@@ -1,0 +1,4 @@
+rumps>=0.4.0
+pyobjc>=10.0
+zeroconf>=0.130
+keyring>=25,<27

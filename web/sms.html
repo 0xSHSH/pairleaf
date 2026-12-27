@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-mode="__MODE__">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pairleaf • Messages</title>
+<link rel="icon" href="/leaf.svg"><link rel="stylesheet" href="/studio.css">
+<script type="module" src="/studio.js"></script>
+</head>
+<body>
+<header>
+  <img src="/leaf.svg" alt=""><strong>Pairleaf</strong><span class="divider"></span><span class="subtitle">Messages</span>
+  <div class="spacer"></div><span id="source"></span>
+  <button id="refresh" title="Refresh messages" aria-label="Refresh messages">↻</button>
+  <button id="theme" title="Change theme" aria-label="Change theme">☾</button>
+  <button id="privacy" title="Hide messages (Escape)" aria-label="Hide messages">◐ <span>Privacy</span></button>
+</header>
+<div id="notice" role="alert" hidden></div>
+<main>
+<aside>
+  <div class="head"><h1>Inbox <small id="count"></small></h1>
+    <input type="search" id="search" placeholder="Search people or previews" aria-label="Search conversations">
+    <nav><button data-tab="all" aria-pressed="true">All</button><button data-tab="unread">Unread</button><button data-tab="saved">Starred</button></nav>
+  </div>
+  <div id="threads"></div><button id="more" hidden></button>
+  <footer><label><input id="auto" type="checkbox" checked> Auto-refresh</label><span id="stamp"></span></footer>
+</aside>
+<section id="welcome"><img src="/leaf.svg" alt=""><h2>Your phone, in reach.</h2><p>Choose a conversation to read it here.</p></section>
+<section id="chat" hidden>
+  <div id="person"><button id="back" aria-label="Back to inbox">‹</button><div id="avatar"></div>
+    <div class="who"><h2 id="name"></h2><small id="number"></small></div><div class="spacer"></div>
+    <button id="star" aria-label="Star conversation"></button>
+    <button id="find" aria-label="Search this conversation" title="Search conversation">⌕</button>
+  </div>
+  <div id="searchbar" hidden><input type="search" id="query" aria-label="Find messages" placeholder="Find in loaded messages"><span id="hits"></span><button id="prev" aria-label="Previous result">↑</button><button id="next" aria-label="Next result">↓</button></div>
+  <div id="stream" tabindex="0" aria-label="Messages"></div>
+  <footer><span>Read-only SMS</span><span>Click a message to copy</span></footer>
+</section>
+</main>
+<div class="by">Pairleaf edition by Shanmukh Sharma</div>
+<div id="toast" role="status" hidden></div>
+<dialog id="cover"><img src="/leaf.svg" alt=""><h2>Messages hidden</h2><p>Refresh is paused while this screen is open.</p><button id="resume">Show inbox</button></dialog>
+</body></html>

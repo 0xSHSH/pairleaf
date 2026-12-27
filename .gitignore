@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+
+# build artifacts (python android/build.py, python helper/build.py)
+android/build/
+android/clipboard.dex
+helper/build/
+helper/debug.keystore
+helper/*.apk
+helper/*.idsig
+.venv/
+node_modules/
+.env
+*.jks
+*.keystore
+.pytest_cache/
