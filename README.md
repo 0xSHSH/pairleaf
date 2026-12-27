@@ -4,6 +4,8 @@
 
 **A local companion for your Mac and Android phone**<br>
 Pairleaf edition, interface and improvements by **Shanmukh Sharma**
+[Get the Android helper and full ZIP](https://github.com/0xSHSH/pairleaf/releases/tag/v1.0.0-beta.1) · [Build checks](https://github.com/0xSHSH/pairleaf/actions/workflows/check.yml)
+
 
 Send a file from the menu bar, copy text between devices, check notifications and read SMS without a cloud account. Pairleaf combines a native macOS menu, an optional Android helper and a browser inbox served only on your Mac.
 
