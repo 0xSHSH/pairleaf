@@ -221,4 +221,4 @@ Device-free checks do not establish real-device compatibility. Test USB, Wi-Fi, 
 
 ## License
 
-Derived from [Droid Bridge by CyberTron957](https://github.com/CyberTron957/droid-bridge). The original MIT copyright and permission notice are preserved in [LICENSE](LICENSE).
+Pairleaf is available under the [MIT License](LICENSE).
