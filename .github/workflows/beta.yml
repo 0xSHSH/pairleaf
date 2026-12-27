@@ -1,0 +1,40 @@
+name: Publish Pairleaf beta
+on:
+  push:
+    tags: ['v*-beta.*']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build and verify Android helper
+        run: |
+          python android/build.py
+          python helper/build.py
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$signer" verify helper/pairleafhelper.apk
+      - name: Package source and binaries
+        run: |
+          git archive --prefix=Pairleaf/ HEAD | tar xf -
+          cp helper/pairleafhelper.apk Pairleaf/helper/
+          cp android/clipboard.dex Pairleaf/android/
+          (cd Pairleaf && sha256sum helper/pairleafhelper.apk android/clipboard.dex > SHA256SUMS)
+          cp helper/pairleafhelper.apk Pairleaf-debug.apk
+          zip -qr "Pairleaf-${GITHUB_REF_NAME#v}.zip" Pairleaf
+          sha256sum Pairleaf-debug.apk Pairleaf-*.zip > SHA256SUMS
+      - name: Publish beta assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --prerelease \
+            --title "Pairleaf $GITHUB_REF_NAME · Mac and Android" --notes-file docs/beta.md \
+            Pairleaf-debug.apk Pairleaf-*.zip SHA256SUMS
